@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Happy Birthday ❤️</title>
+
+    <style>
+        body {
+            margin: 0;
+            background: black;
+            overflow: hidden;
+        }
+
+        canvas {
+            display: block;
+        }
+    </style>
+</head>
+
+<body>
+
+<canvas id="heart"></canvas>
+
+<script>
+
+const canvas = document.getElementById("heart");
+const ctx = canvas.getContext("2d");
+
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+ctx.strokeStyle = "hotpink";
+ctx.lineWidth = 3;
+ctx.lineCap = "round";
+
+let i = 0;
+
+function drawHeart() {
+
+    if (i >= 600) {
+
+        // كتابة Happy Birthday
+        ctx.font = "bold 35px Arial";
+        ctx.fillStyle = "hotpink";
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+
+        ctx.shadowColor = "hotpink";
+        ctx.shadowBlur = 15;
+
+        ctx.fillText(
+            "Happy Birthday",
+            canvas.width / 2,
+            canvas.height / 2
+        );
+
+        return;
+    }
+
+    let t = i / 20;
+
+    let x = 16 * Math.sin(t) ** 3;
+
+    let y =
+        13 * Math.cos(t)
+        - 5 * Math.cos(2 * t)
+        - 2 * Math.cos(3 * t)
+        - Math.cos(4 * t);
+
+    x = canvas.width / 2 + x * 15;
+    y = canvas.height / 2 - y * 15;
+
+    if (i === 0) {
+        ctx.beginPath();
+        ctx.moveTo(x, y);
+    } else {
+        ctx.lineTo(x, y);
+        ctx.stroke();
+    }
+
+    i++;
+
+    requestAnimationFrame(drawHeart);
+}
+
+drawHeart();
+
+</script>
+
+</body>
+</html>
